@@ -1,0 +1,17 @@
+services:
+  cups:
+    image: jdrtronix/cups-hplip:latest
+    container_name: cups-hplip
+    restart: unless-stopped
+
+    privileged: true
+    network_mode: host
+
+    volumes:
+      - /mnt/data/apps/cups-hplip/config:/etc/cups
+      - /mnt/data/apps/cups-hplip/sane:/etc/sane.d
+      - /mnt/data/apps/cups-hplip/airsane/access.conf:/etc/airsane/access.conf:ro
+      - /dev/bus/usb:/dev/bus/usb
+
+    environment:
+      TZ: Europe/Madrid
